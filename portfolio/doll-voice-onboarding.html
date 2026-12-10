@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"
+      data-title-en="Designing for Emotional Connection — Xuezhao Li"
+      data-title-zh="Designing for Emotional Connection — 李学昭">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Content design case study: rewriting the onboarding conversation of Doll Voice, an AI companion app, so users share memories with their doll instead of describing what it looks like.">
+<meta name="author" content="Xuezhao Li">
+<link rel="canonical" href="https://xz-li.github.io/portfolio/doll-voice-onboarding.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Xuezhao Li">
+<meta property="og:title" content="Designing for Emotional Connection">
+<meta property="og:description" content="Improving conversational onboarding for an AI companion app — a content design and UX writing case study.">
+<meta property="og:url" content="https://xz-li.github.io/portfolio/doll-voice-onboarding.html">
+<meta property="og:image" content="https://xz-li.github.io/portfolio/img/doll-voice-onboarding-after.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Designing for Emotional Connection — Xuezhao Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+(function(){
+  var r=document.documentElement;
+  var l="en",t=null;
+  try{l=localStorage.getItem("xl-lang")||"en";t=localStorage.getItem("xl-theme")}catch(e){}
+  r.dataset.lang=(l==="zh")?"zh":"en";
+  if(t==="dark"||t==="light")r.dataset.theme=t;
+})();
+</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="mark" href="../index.html#top"><b>Xuezhao Li</b> <span class="en">/ 李学昭</span><span class="zh">/ 李学昭</span></a>
+    <nav class="topnav">
+      <a href="../index.html#creations"><span class="en">Creations</span><span class="zh">作品</span></a>
+      <a href="../index.html#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+      <a href="../index.html#content-design"><span class="en">Content</span><span class="zh">内容</span></a>
+      <a href="../index.html#localization"><span class="en">Translation</span><span class="zh">翻译</span></a>
+      <a href="../index.html#cv"><span class="en">CV</span><span class="zh">履历</span></a>
+      <a href="../index.html#blog"><span class="en">Blog</span><span class="zh">博客</span></a>
+      <a href="../index.html#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+    </nav>
+    <div class="toggles">
+      <button class="tog" id="lang-btn" type="button">中文</button>
+      <button class="tog" id="theme-btn" type="button" aria-label="Switch color theme">◐</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Content design · UX writing · Conversational AI</p>
+    <h1 class="post-title">Designing for Emotional Connection</h1>
+    <p class="thesis">Improving conversational onboarding for an AI companion app, so that people tell their doll what it means to them rather than what it looks like.</p>
+    <div class="meta-row">
+      <span class="chip">Case study 01 · December 2026</span>
+      <span class="chip">Shipped in English, Spanish and Chinese</span>
+      <a class="chip primary" href="../index.html#content-design">← Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<section id="case">
+  <div class="wrap">
+    <article class="proj">
+      <div class="proj-body">
+        <div class="prose">
+
+          <h2 id="overview">01 — Project Overview</h2>
+
+          <div class="case-summary">
+            <div><b>Role</b><span>Sole designer and developer: content strategy, interface copy, model instructions, implementation</span></div>
+            <div><b>Scope</b><span>One onboarding step: title, helper text, opening message, prompts, follow-up questions</span></div>
+            <div><b>Status</b><span>Live at dollvoice.app since December 2026, in three languages</span></div>
+          </div>
+
+          <p><a href="https://dollvoice.app" target="_blank" rel="noopener">Doll Voice</a> is an AI voice-companion app. People give a doll or stuffed animal a name, a personality and a voice, then talk to it out loud in real time.</p>
+
+          <p>Setup ends with a short chat where the user tells the app about their doll. What they say becomes the doll’s memory: the model turns it into a short origin story, told in the doll’s own voice, and that story shapes how the doll talks in every conversation after. This one step decides how much the doll will seem to know about the person it belongs to.</p>
+
+          <p>The step is written for someone who already feels attached to a toy. They don’t need to be convinced the doll matters, and they shouldn’t feel they are filling in a form. The job of the copy is to make it easy to say why the doll matters.</p>
+
+          <h2 id="challenge">02 — Design Challenge</h2>
+
+          <p>The original step treated setup as fiction writing about an object. It asked the user to invent a backstory, and its first question was about what the doll looks like. Four problems followed from that.</p>
+
+          <ul>
+            <li><strong>It asked for the least useful information first.</strong> Colour and texture give the doll almost nothing to talk about later. What makes a companion feel like it knows you is the history the two of you share, and the step never asked for it directly.</li>
+            <li><strong>“Backstory” made the user an author.</strong> The title, and a placeholder asking for the doll’s “origin, parents, experiences”, invited people to make up lore. That is a writing task many users don’t want, facing an empty input with no example of what a good answer looks like.</li>
+            <li><strong>The opening message wasn’t designed copy.</strong> The model wrote it from scratch for every user, from instructions that asked for a “slightly fairy-tale-like” creative writer. The result was effusive (“such a delightful name!”) and could stack several questions into one turn, as in the screenshot below, even though the instructions asked for one. Copy that changes every session can’t be reviewed, tested or translated.</li>
+            <li><strong>The helper text described the system, not the benefit.</strong> “This backstory will be saved to the doll’s memory” tells users their words are stored. It doesn’t say why that helps them, or that they can change it later.</li>
+          </ul>
+
+          <h2 id="before-after">03 — Before &amp; After</h2>
+
+          <figure class="shot">
+            <span class="tag">Before</span>
+            <img src="img/doll-voice-onboarding-before.png" width="1426" height="638" loading="lazy"
+                 alt="Old setup step titled Doll Backstory: a chat bubble asks what Lilac Blob looks like and whether it’s soft">
+            <figcaption>The original step. The opening message was written by the model each time; this one asks about looks and texture, twice, in one turn.</figcaption>
+          </figure>
+
+          <figure class="shot">
+            <span class="tag after">After</span>
+            <img src="img/doll-voice-onboarding-after.png" width="1472" height="772" loading="lazy"
+                 alt="New step titled Your Shared Memories: asks how Lilac Blob became part of your life, with an example and three prompt chips">
+            <figcaption>The shipped redesign. A fixed opening question, an example answer, and three optional sentence starters.</figcaption>
+          </figure>
+
+          <table class="copy-table">
+            <caption>Copy changes, element by element</caption>
+            <thead><tr><th scope="col">Element</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Title</th>
+                  <td class="before">Doll Backstory</td>
+                  <td class="after">Your Shared Memories</td></tr>
+              <tr><th scope="row">Helper text</th>
+                  <td class="before">This backstory will be saved to the doll’s memory</td>
+                  <td class="after">Bring your doll to life through the memories you share. These memories will help shape your future conversations, and you can edit them anytime.</td></tr>
+              <tr><th scope="row">Opening</th>
+                  <td class="before">Generated each time, e.g. “Oh, ‘Lilac Blob’ has such a delightful name! Tell me, what does Lilac Blob look like? Is it soft and squishy…?”</td>
+                  <td class="after">Every friendship has a story. Let’s start with yours and Lilac Blob’s. How did Lilac Blob first become part of your life?</td></tr>
+              <tr><th scope="row">Example</th>
+                  <td class="before">None</td>
+                  <td class="after">For example: I got Lilac Blob on my eighth birthday. We used to fall asleep together every night.</td></tr>
+              <tr><th scope="row">Starters</th>
+                  <td class="before">None</td>
+                  <td class="after">Need a little inspiration? How we met · A favorite memory · Why you’re special</td></tr>
+              <tr><th scope="row">Placeholder</th>
+                  <td class="before">Tell me about this doll’s origin, parents, experiences…</td>
+                  <td class="after">Share a memory…</td></tr>
+              <tr><th scope="row">Follow-up voice</th>
+                  <td class="before">“A creative writer… warm, story-driven, and slightly fairy-tale-like.” Sample question: “What color is this doll, and does it feel soft when you touch it?”</td>
+                  <td class="after">“A warm friend helping the user record the memories they share with their doll.” Sample question: “Where were you two when that happened?”</td></tr>
+            </tbody>
+          </table>
+
+          <h2 id="rationale">04 — Content Strategy &amp; Design Rationale</h2>
+
+          <p>The strategy in one line: ask for memories people already have, not a story they’d have to invent. Each change below follows from that.</p>
+
+          <h3>From an object to a relationship</h3>
+          <p>“Doll Backstory” is about the doll. “Your Shared Memories” is about the two of you. The second person and the word “shared” put the user inside the story. Memories are also easier to give than a backstory, because nobody has to make them up.</p>
+
+          <h3>Say why, then hand back control</h3>
+          <p>The helper text has three parts: what to do (share memories), what it does for you (it shapes your future conversations), and what you keep (you can edit them anytime). The last part matters because this step now asks for something personal.</p>
+
+          <h3>Design the first question instead of generating it</h3>
+          <p>I moved the opening message out of the model and into the interface. It is now the same for everyone, so it can be reviewed, tested and translated, and it appears straight away instead of after a model call. The model takes over from the second turn.</p>
+
+          <h3>One question anyone can answer</h3>
+          <p>“How did Lilac Blob first become part of your life?” doesn’t assume how: a gift, a purchase, something found or handmade all fit. It asks about the start of the relationship, which is where a story naturally begins and usually the easiest memory to recall. The friendly line before it (“Every friendship has a story”) tells the user what kind of answer this is before they have to give one.</p>
+
+          <h3>Show what a good answer looks like</h3>
+          <p>The example is two sentences long, with one concrete anchor (a birthday) and one habit (falling asleep together). That is the kind of detail the doll can bring up later. It is set in muted italics so it reads as a sample, not as something the doll is claiming.</p>
+
+          <h3>Help with the blank page without taking over</h3>
+          <p>The three starters match the three things the follow-up conversation is meant to learn: how they met, a favourite memory, and why the doll matters. Tapping one puts the start of a sentence in the input (“My favorite memory with Lilac Blob is”). It doesn’t send anything, so the memory is still the user’s own words. The starters disappear once the conversation begins.</p>
+
+          <h3>Carry the voice into the model</h3>
+          <p>Interface copy only covers the first turn; the follow-up questions come from the model. I rewrote its instructions to match: a friend, not a storyteller; react briefly to what was shared; then ask one short, specific question in everyday words, and never about appearance or texture. The output stayed the same (after three to five turns, a short origin story in the doll’s voice), so nothing else in the product had to change.</p>
+
+          <h3>Localize the sentence, not the words</h3>
+          <p>Lines that contain the doll’s name are stored as patterns, so each language can put the name where it falls naturally. In Chinese the question became “{name}是怎么走进你的生活的？” (literally “how did {name} walk into your life?”) rather than a word-for-word “become part of”. In Spanish it is “¿Cómo llegó {name} a tu vida?” The starters and placeholder were translated the same way, aiming for how a person would actually say it in each language.</p>
+
+          <div class="pull">
+            <p>In an AI product, the system prompt is interface copy too. Users hear the opening line I wrote, then a follow-up written by the model, and they experience both as one voice. The redesign only works if the two are written to the same brief.</p>
+          </div>
+
+          <h2 id="validation">05 — Validation Plan</h2>
+
+          <p>The redesign is live but hasn’t been measured yet. Doll Voice has a small user base, so an A/B test wouldn’t get enough traffic to show a reliable difference. The plan starts with watching people use it, then adds logging.</p>
+
+          <ul>
+            <li><strong>Comprehension.</strong> Five to eight moderated sessions. Show the step, then ask: what do you think happens to what you write here? Can you change it later? Success means most people can say, unprompted, that it shapes later conversations and that it can be edited.</li>
+            <li><strong>Setup completion.</strong> For each new doll, log whether the user sends at least one memory, how many turns pass before the origin story appears, and whether they save it. Compare with the period before the change, and look for the turn where people drop off.</li>
+            <li><strong>Answer quality.</strong> With consent and with names removed, sort a sample of first answers into memory or relationship, appearance only, or skipped. The redesign should shift answers toward the first group.</li>
+            <li><strong>Satisfaction later on.</strong> The goal is better conversations, not a better form. A few days after setup, ask one in-app question (“Does Lilac Blob feel like it knows you?”) and check how often the doll brings up a shared memory in its first week.</li>
+          </ul>
+
+          <h2 id="reflection">06 — Reflection</h2>
+
+          <h3>Limitations</h3>
+          <ul>
+            <li><strong>This came from a review of my own product, not from user research.</strong> I found the problems by reading the copy and watching the model’s output, not by watching users struggle. The validation plan is how I close that gap.</li>
+            <li><strong>The question assumes a happy history.</strong> Some dolls are a week old. Some belonged to someone who has died. The model is told to be warm and brief, but someone who is grieving needs more care than that. Next: guidance in the model’s instructions for sad or difficult memories, and a clear way to skip this step.</li>
+          </ul>
+
+          <h3>Privacy</h3>
+          <ul>
+            <li><strong>Asking for memories raises the stakes of storing them.</strong> Memories often name family members, places and dates. The helper text tells users they can edit what they share; the step itself should also say where memories are kept and how to delete them. And the follow-up questions shouldn’t ask for more identifying detail than the story needs.</li>
+            <li><strong>The model retells what users share, and can embellish it.</strong> Users see the origin story before it’s applied, but that preview should make it easy to correct a detail the model got wrong. A memory the app changes is worse than one it never recorded.</li>
+          </ul>
+
+          <h3>Next steps</h3>
+          <ul>
+            <li>Run the validation plan, then test variations of the opening question against each other.</li>
+            <li>Extend the “shared memories” framing beyond onboarding, to the screen where users review and edit what their doll remembers.</li>
+          </ul>
+        </div>
+
+        <div class="aside sticky">
+          <dl>
+            <dt>Contents</dt>
+            <dd>
+              <ol class="toc">
+                <li><a href="#overview">Project Overview</a></li>
+                <li><a href="#challenge">Design Challenge</a></li>
+                <li><a href="#before-after">Before &amp; After</a></li>
+                <li><a href="#rationale">Content Strategy &amp; Rationale</a></li>
+                <li><a href="#validation">Validation Plan</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+              </ol>
+            </dd>
+            <dt>Product</dt>
+            <dd><a class="visit" href="https://dollvoice.app" target="_blank" rel="noopener">dollvoice.app</a> · AI voice companion</dd>
+            <dt>Methods</dt>
+            <dd>Content audit · heuristic review · conversation design · prompt design · localization</dd>
+            <dt>Languages</dt>
+            <dd>English · Spanish · Chinese</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="post-foot">
+        <a class="chip" href="../index.html#content-design">← Portfolio</a>
+        <a class="chip" href="https://dollvoice.app" target="_blank" rel="noopener">dollvoice.app</a>
+        <a class="chip primary" href="mailto:li.11365@osu.edu">li.11365@osu.edu</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
