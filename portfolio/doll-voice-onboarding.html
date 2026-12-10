@@ -60,7 +60,7 @@
     <p class="thesis">Improving conversational onboarding for an AI companion app, so that people tell their doll what it means to them rather than what it looks like.</p>
     <div class="meta-row">
       <span class="chip">Case study 01 · December 2026</span>
-      <span class="chip">Shipped in English, Spanish and Chinese</span>
+      <span class="chip">Functional prototype · English, Spanish, Chinese</span>
       <a class="chip primary" href="../index.html#content-design">← Portfolio</a>
     </div>
   </div>
@@ -74,19 +74,38 @@
 
           <h2 id="overview">01 — Project Overview</h2>
 
-          <div class="case-summary">
-            <div><b>Role</b><span>Sole designer and developer: content strategy, interface copy, model instructions, implementation</span></div>
-            <div><b>Scope</b><span>One onboarding step: title, helper text, opening message, prompts, follow-up questions</span></div>
-            <div><b>Status</b><span>Live at dollvoice.app since December 2026, in three languages</span></div>
-          </div>
+          <h3>About the Product</h3>
+          <p>Doll Voice is a personalized AI companion application designed to bring emotionally meaningful objects, particularly childhood dolls and stuffed animals, to life through conversational AI.</p>
+          <p>Rather than creating emotional connections from scratch, Doll Voice builds upon users' existing memories and emotional attachments. Users can customize their dolls' personalities and voices, establish shared memories, and engage in ongoing text and voice conversations. As interactions accumulate, the AI companion evolves alongside the user.</p>
+          <p>The product provides a personal space for emotional expression, nostalgia, and companionship, complementing rather than replacing human relationships.</p>
 
-          <p><a href="https://dollvoice.app" target="_blank" rel="noopener">Doll Voice</a> is an AI voice-companion app. People give a doll or stuffed animal a name, a personality and a voice, then talk to it out loud in real time.</p>
+          <h3>Target Audience</h3>
+          <p>The primary target audience consists of adults who retain a sense of childhood wonder, cherish personal memories, and seek emotional companionship during moments of solitude.</p>
+          <ul>
+            <li><strong>User characteristics:</strong> Nostalgic, emotionally attached to meaningful objects, and interested in personalized experiences.</li>
+            <li><strong>Usage scenarios:</strong> After work, during quiet evenings, or when spending time alone.</li>
+            <li><strong>Emotional needs:</strong> Companionship, comfort, nostalgia, and private self-expression.</li>
+            <li><strong>Potential concerns:</strong> Data privacy and the AI companion's ability to reflect the user's imagined personality and voice for their doll.</li>
+          </ul>
 
-          <p>Setup ends with a short chat where the user tells the app about their doll. What they say becomes the doll’s memory: the model turns it into a short origin story, told in the doll’s own voice, and that story shapes how the doll talks in every conversation after. This one step decides how much the doll will seem to know about the person it belongs to.</p>
+          <h3>My Role</h3>
+          <p><strong>Independent Product Creator &amp; Content Designer</strong></p>
+          <p>As the creator of Doll Voice, I led the product development process from initial concept to functional implementation. My responsibilities included:</p>
+          <ul>
+            <li>Defining the product vision, target audience, and value proposition.</li>
+            <li>Designing user journeys and conversational onboarding experiences.</li>
+            <li>Developing interface copy, conversational prompts, and memory-setting instructions.</li>
+            <li>Implementing AI-powered personality customization, voice interaction, and memory features.</li>
+            <li>Identifying potential usability issues and iterating on content design.</li>
+          </ul>
 
-          <p>The step is written for someone who already feels attached to a toy. They don’t need to be convinced the doll matters, and they shouldn’t feel they are filling in a form. The job of the copy is to make it easy to say why the doll matters.</p>
+          <h3>Project Status</h3>
+          <p>Functional prototype with implemented content design improvements. The product has not yet been commercially launched or formally evaluated through user testing.</p>
+          <p>The target audience and user needs described in this case study represent design hypotheses that require further validation.</p>
 
           <h2 id="challenge">02 — Design Challenge</h2>
+
+          <p>Setup ends with a short chat where the user tells the app about their doll. What they say becomes the doll’s memory: the model turns it into a short origin story, told in the doll’s own voice, and that story shapes how the doll talks in every conversation after. This one step decides how much the doll will seem to know about the person it belongs to.</p>
 
           <p>The original step treated setup as fiction writing about an object. It asked the user to invent a backstory, and its first question was about what the doll looks like. Four problems followed from that.</p>
 
@@ -110,7 +129,7 @@
             <span class="tag after">After</span>
             <img src="img/doll-voice-onboarding-after.png" width="1472" height="772" loading="lazy"
                  alt="New step titled Your Shared Memories: asks how Lilac Blob became part of your life, with an example and three prompt chips">
-            <figcaption>The shipped redesign. A fixed opening question, an example answer, and three optional sentence starters.</figcaption>
+            <figcaption>The implemented redesign. A fixed opening question, an example answer, and three optional sentence starters.</figcaption>
           </figure>
 
           <table class="copy-table">
@@ -175,7 +194,7 @@
 
           <h2 id="validation">05 — Validation Plan</h2>
 
-          <p>The redesign is live but hasn’t been measured yet. Doll Voice has a small user base, so an A/B test wouldn’t get enough traffic to show a reliable difference. The plan starts with watching people use it, then adds logging.</p>
+          <p>The redesign is implemented but hasn’t been tested with users yet. An A/B test needs more traffic than a new product has, so the plan starts with watching people use it, then adds logging.</p>
 
           <ul>
             <li><strong>Comprehension.</strong> Five to eight moderated sessions. Show the step, then ask: what do you think happens to what you write here? Can you change it later? Success means most people can say, unprompted, that it shapes later conversations and that it can be edited.</li>
