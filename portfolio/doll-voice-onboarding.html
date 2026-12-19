@@ -57,7 +57,7 @@
   <div class="wrap">
     <p class="eyebrow">Content design · UX writing · Conversational AI</p>
     <h1 class="post-title">Designing for Emotional Connection</h1>
-    <p class="thesis">Improving conversational onboarding for an AI companion app, so that people tell their doll what it means to them rather than what it looks like.</p>
+    <p class="thesis">Designing conversational onboarding for a personalized AI companion that brings existing emotional bonds to life and creates opportunities for shared experiences, interactive play, and social connection.</p>
     <div class="meta-row">
       <span class="chip">Case study 01 · December 2026</span>
       <span class="chip">Functional prototype · English, Spanish, Chinese</span>
@@ -75,18 +75,21 @@
           <h2 id="overview">01 — Project Overview</h2>
 
           <h3>About the Product</h3>
-          <p>Doll Voice is a personalized AI companion application designed to bring emotionally meaningful objects, particularly childhood dolls and stuffed animals, to life through conversational AI.</p>
-          <p>Rather than creating emotional connections from scratch, Doll Voice builds upon users' existing memories and emotional attachments. Users can customize their dolls' personalities and voices, establish shared memories, and engage in ongoing text and voice conversations. As interactions accumulate, the AI companion evolves alongside the user.</p>
-          <p>The product provides a personal space for emotional expression, nostalgia, and companionship, complementing rather than replacing human relationships.</p>
+          <p>Doll Voice is an AI-powered social companionship and interactive play application that brings emotionally meaningful objects, particularly childhood dolls and stuffed animals, to life.</p>
+          <p>Rather than building emotional connections from scratch, Doll Voice draws on users’ existing memories and emotional attachments. Users can personalize their dolls’ voices, personalities, and memories, engage in text and voice conversations, and participate in interactive games.</p>
+          <p>The product also explores multiplayer experiences in which users and their AI companions participate together. AI companions can act as independent participants, making decisions and communicating with others.</p>
+          <p>Through its memory system, Doll Voice is designed to connect past memories with new shared experiences, extending companionship beyond private conversations into play and social interaction.</p>
+          <p>Its goal is to enrich emotional experiences and facilitate human connection rather than replace human relationships.</p>
 
           <h3>Target Audience</h3>
-          <p>The primary target audience consists of adults who retain a sense of childhood wonder, cherish personal memories, and seek emotional companionship during moments of solitude.</p>
+          <p>The primary target audience consists of adults who retain a sense of childhood wonder, cherish personal memories, and enjoy personalized companionship, casual gaming, and low-pressure social interaction.</p>
           <ul>
-            <li><strong>User characteristics:</strong> Nostalgic, emotionally attached to meaningful objects, and interested in personalized experiences.</li>
-            <li><strong>Usage scenarios:</strong> After work, during quiet evenings, or when spending time alone.</li>
-            <li><strong>Emotional needs:</strong> Companionship, comfort, nostalgia, and private self-expression.</li>
-            <li><strong>Potential concerns:</strong> Data privacy and the AI companion's ability to reflect the user's imagined personality and voice for their doll.</li>
+            <li><strong>User characteristics:</strong> Emotionally attached to meaningful objects, interested in personalized AI experiences, and receptive to playful social interaction.</li>
+            <li><strong>Usage scenarios:</strong> Relaxing after work, spending time with an AI companion, playing casual games, or connecting with other users through shared activities.</li>
+            <li><strong>User needs:</strong> Emotional continuity, entertainment, self-expression, companionship, and social connection.</li>
+            <li><strong>Potential concerns:</strong> Memory privacy, character authenticity, AI behavior, and control over personal information in shared environments.</li>
           </ul>
+          <p>These audience characteristics represent product hypotheses that require further user research and validation.</p>
 
           <h3>My Role</h3>
           <p><strong>Independent Product Creator &amp; Content Designer</strong></p>
@@ -104,6 +107,10 @@
           <p>The target audience and user needs described in this case study represent design hypotheses that require further validation.</p>
 
           <h2 id="challenge">02 — Design Challenge</h2>
+
+          <p>Onboarding establishes the foundation for an ongoing relationship between the user and their AI companion. The memories collected during setup help define the companion’s identity and provide context for future conversations.</p>
+
+          <p>As Doll Voice expands into interactive play and multiplayer experiences, this initial memory-setting process also becomes a foundation for maintaining character continuity across different interaction contexts.</p>
 
           <p>Setup ends with a short chat where the user tells the app about their doll. What they say becomes the doll’s memory: the model turns it into a short origin story, told in the doll’s own voice, and that story shapes how the doll talks in every conversation after. This one step decides how much the doll will seem to know about the person it belongs to.</p>
 
@@ -188,6 +195,21 @@
           <h3>Localize the sentence, not the words</h3>
           <p>Lines that contain the doll’s name are stored as patterns, so each language can put the name where it falls naturally. In Chinese the question became “{name}是怎么走进你的生活的？” (literally “how did {name} walk into your life?”) rather than a word-for-word “become part of”. In Spanish it is “¿Cómo llegó {name} a tu vida?” The starters and placeholder were translated the same way, aiming for how a person would actually say it in each language.</p>
 
+          <h3>From shared memories to shared experiences</h3>
+          <p>The onboarding experience is not simply about establishing an AI character. It is about creating a foundation for a relationship that can develop over time.</p>
+          <p>Existing memories establish emotional continuity, while conversations, games, and social activities create opportunities for new shared experiences. When incorporated into the companion’s memory, these experiences can inform future interactions.</p>
+          <p>This positions memory as a connective layer across companionship, interactive play, and social experiences rather than as an isolated personalization feature.</p>
+
+          <figure class="memory-loop">
+            <ol aria-label="Memory as a connective layer">
+              <li><b>Existing Memories</b><span>Past emotions and shared history</span></li>
+              <li><b>Personalized AI Companion</b><span>Personality, voice, and identity</span></li>
+              <li class="ml-split"><b>Companionship</b><b>Interactive Play</b><b>Social Connection</b></li>
+              <li><b>New Shared Memories</b><span>New experiences and a relationship that keeps developing</span></li>
+            </ol>
+            <figcaption>↻ Memory informs future interactions</figcaption>
+          </figure>
+
           <div class="pull">
             <p>In an AI product, the system prompt is interface copy too. Users hear the opening line I wrote, then a follow-up written by the model, and they experience both as one voice. The redesign only works if the two are written to the same brief.</p>
           </div>
@@ -201,9 +223,12 @@
             <li><strong>Setup completion.</strong> For each new doll, log whether the user sends at least one memory, how many turns pass before the origin story appears, and whether they save it. Compare with the period before the change, and look for the turn where people drop off.</li>
             <li><strong>Answer quality.</strong> With consent and with names removed, sort a sample of first answers into memory or relationship, appearance only, or skipped. The redesign should shift answers toward the first group.</li>
             <li><strong>Satisfaction later on.</strong> The goal is better conversations, not a better form. A few days after setup, ask one in-app question (“Does Lilac Blob feel like it knows you?”) and check how often the doll brings up a shared memory in its first week.</li>
+            <li><strong>Cross-context continuity.</strong> Evaluate whether users perceive their companion as having a consistent identity across private conversations and interactive activities.</li>
+            <li><strong>Social experience.</strong> Explore whether participating in games with AI companions makes interactions with other users more approachable and enjoyable.</li>
+            <li><strong>Memory control.</strong> Assess whether users understand which experiences are remembered, how memories are used, and what information may be shared in multiplayer settings.</li>
           </ul>
 
-          <h2 id="reflection">06 — Reflection</h2>
+          <h2 id="reflection">06 — Reflection &amp; Next Steps</h2>
 
           <h3>Limitations</h3>
           <ul>
@@ -221,6 +246,11 @@
           <ul>
             <li>Run the validation plan, then test variations of the opening question against each other.</li>
             <li>Extend the “shared memories” framing beyond onboarding, to the screen where users review and edit what their doll remembers.</li>
+            <li>Extend the content design system from conversational onboarding to multiplayer game rooms and social interactions.</li>
+            <li>Develop consistent character voice guidelines across private conversations and shared activities.</li>
+            <li>Design memory controls that distinguish personal memories from shared social experiences.</li>
+            <li>Explore how game experiences can contribute to meaningful long-term companion memories.</li>
+            <li>Validate the expanded product positioning through usability testing and audience research.</li>
           </ul>
         </div>
 
@@ -234,7 +264,7 @@
                 <li><a href="#before-after">Before &amp; After</a></li>
                 <li><a href="#rationale">Content Strategy &amp; Rationale</a></li>
                 <li><a href="#validation">Validation Plan</a></li>
-                <li><a href="#reflection">Reflection</a></li>
+                <li><a href="#reflection">Reflection &amp; Next Steps</a></li>
               </ol>
             </dd>
             <dt>Product</dt>

@@ -465,3 +465,15 @@ h1.post-title .zh{font-family:var(--cn-display);line-height:1.28;letter-spacing:
   .copy-table td.before::before{content:"Before — ";font-weight:600}
   .copy-table td.after::before{content:"After — ";font-weight:600}
 }
+
+/* Case study: memory loop diagram */
+.memory-loop{margin:2rem 0;padding:1.25rem;border:1px solid var(--rule);border-radius:10px;background:var(--surface)}
+.memory-loop ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:1.6rem;counter-reset:none}
+.memory-loop li{position:relative;width:100%;max-width:26rem;text-align:center;padding:.75rem 1rem;border:1px solid var(--accent);border-radius:8px;background:var(--ground)}
+.memory-loop li+li::before{content:"↓";position:absolute;top:-1.55rem;left:50%;transform:translateX(-50%);color:var(--accent);font-size:1.1rem;line-height:1.4rem}
+.memory-loop li b{display:block;color:var(--ink);font-weight:600}
+.memory-loop li span{display:block;color:var(--ink-2);font-size:.9em;margin-top:.15rem}
+.memory-loop li.ml-split{display:flex;gap:.5rem;padding:0;border:0;background:none;max-width:32rem}
+.memory-loop li.ml-split b{flex:1;padding:.6rem .4rem;border:1px dashed var(--accent);border-radius:8px;background:var(--accent-2);font-size:.92em}
+.memory-loop figcaption{margin-top:1rem;text-align:center;color:var(--accent);font-family:"IBM Plex Mono",monospace;font-size:.85rem}
+@media (max-width:480px){.memory-loop li.ml-split{flex-direction:column}}
