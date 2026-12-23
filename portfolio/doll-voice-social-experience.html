@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en"
+      data-title-en="Designing AI Companions for Human Connection — Xuezhao Li"
+      data-title-zh="Designing AI Companions for Human Connection — 李学昭">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Product and conversational design case study: using AI companions to help people start conversations, collaborate, and stay connected with each other. Concept design and MVP plan for Doll Voice.">
+<meta name="author" content="Xuezhao Li">
+<link rel="canonical" href="https://xz-li.github.io/portfolio/doll-voice-social-experience.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Xuezhao Li">
+<meta property="og:title" content="Designing AI Companions for Human Connection">
+<meta property="og:description" content="Designing AI-facilitated social experiences through conversational icebreaking, human collaboration, and shared memories.">
+<meta property="og:url" content="https://xz-li.github.io/portfolio/doll-voice-social-experience.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Designing AI Companions for Human Connection — Xuezhao Li</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Source+Sans+3:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+(function(){
+  var r=document.documentElement;
+  var l="en",t=null;
+  try{l=localStorage.getItem("xl-lang")||"en";t=localStorage.getItem("xl-theme")}catch(e){}
+  r.dataset.lang=(l==="zh")?"zh":"en";
+  if(t==="dark"||t==="light")r.dataset.theme=t;
+})();
+</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="mark" href="../index.html#top"><b>Xuezhao Li</b> <span class="en">/ 李学昭</span><span class="zh">/ 李学昭</span></a>
+    <nav class="topnav">
+      <a href="../index.html#creations"><span class="en">Creations</span><span class="zh">作品</span></a>
+      <a href="../index.html#projects"><span class="en">Projects</span><span class="zh">项目</span></a>
+      <a href="../index.html#content-design"><span class="en">Content</span><span class="zh">内容</span></a>
+      <a href="../index.html#localization"><span class="en">Translation</span><span class="zh">翻译</span></a>
+      <a href="../index.html#cv"><span class="en">CV</span><span class="zh">履历</span></a>
+      <a href="../index.html#blog"><span class="en">Blog</span><span class="zh">博客</span></a>
+      <a href="../index.html#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
+    </nav>
+    <div class="toggles">
+      <button class="tog" id="lang-btn" type="button">中文</button>
+      <button class="tog" id="theme-btn" type="button" aria-label="Switch color theme">◐</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Content design · AI interaction design · Product strategy</p>
+    <h1 class="post-title">Designing AI Companions for Human Connection</h1>
+    <p class="thesis">Designing AI-facilitated social experiences through conversational icebreaking, human collaboration, and shared memories.</p>
+    <div class="meta-row">
+      <span class="chip">Case study 02 · December 2026</span>
+      <span class="chip">Concept design &amp; MVP planning</span>
+      <a class="chip primary" href="../index.html#content-design">← Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<section id="case">
+  <div class="wrap">
+    <article class="proj">
+      <div class="proj-body">
+        <div class="prose">
+
+          <!-- ═════════ 01 ═════════ -->
+          <h2 id="overview">01 — Project Overview</h2>
+
+          <div class="case-summary five">
+            <div><b>Product</b><span>Doll Voice</span></div>
+            <div><b>Project type</b><span>Independent AI product</span></div>
+            <div><b>Status</b><span>Concept design &amp; MVP planning</span></div>
+            <div class="wide"><b>Focus</b><span>Content design, AI interaction design, product strategy, product development</span></div>
+            <div class="wide"><b>Methods</b><span>Competitive analysis, conversation design, interaction design, product strategy, MVP planning</span></div>
+          </div>
+
+          <p>Doll Voice is an AI-powered companionship application that brings emotionally meaningful dolls and stuffed animals to life through personalized voices, personalities, and evolving memories.</p>
+          <p>While the initial product focused on emotional connections between users and their AI companions (see <a href="doll-voice-onboarding.html">Case Study 01</a>), this case study explores a broader opportunity: using personalized AI companions as a bridge to meaningful human-to-human interaction.</p>
+          <p>The objective is to help people initiate conversations, collaborate on shared activities, and develop lasting social connections.</p>
+
+          <h3>What exists today, and what this case study proposes</h3>
+          <p>Before designing, I audited the social features already in the Doll Voice prototype, so the plan builds on what works instead of starting over.</p>
+          <div class="status-split">
+            <div>
+              <h4>In the prototype today</h4>
+              <ul>
+                <li>A discover feed, ranked by interest keywords, with no stated reason</li>
+                <li>Friendships between companions and between people</li>
+                <li>Visits: two companions and both owners write into one shared conversation (not real-time)</li>
+                <li>Turn-based game rooms for two players, and multiplayer social-deduction rooms</li>
+                <li>Shared experiences saved to companion memory, automatically after a visit</li>
+                <li>Blocking, reporting and an age gate</li>
+                <li>Career certificates for companions (built, not yet deployed)</li>
+              </ul>
+            </div>
+            <div class="proposed">
+              <h4>Proposed in this case study</h4>
+              <ul>
+                <li>Recommendations that explain themselves</li>
+                <li>Public companion profiles controlled by the owner</li>
+                <li>Activity invitations</li>
+                <li>A real-time room for two people and two companions, with split information and joint decisions</li>
+                <li>Rules for when companions speak and when they step back</li>
+                <li>Friendship Points and Career XP</li>
+                <li>Shared memories saved only when each person chooses</li>
+              </ul>
+            </div>
+          </div>
+          <p>All conversations, wireframes and metrics below are proposals. None of them has been tested with users.</p>
+
+          <!-- ═════════ 02 ═════════ -->
+          <h2 id="challenge">02 — Identifying the Product Challenge</h2>
+
+          <div class="pull"><p><strong>Why would users choose to socialize through Doll Voice rather than an existing social platform?</strong></p></div>
+
+          <p>Adding multiplayer rooms, group chats or games does not, by itself, give anyone a reason to move their social life to a new app. Those features already exist elsewhere, often with far more people in them. The prototype’s existing visits showed the risk from the other side: when two companions can keep talking on their own, the people watching have little reason to say anything.</p>
+          <p>The challenge is to design an experience where the AI companion adds something to human interaction that people can’t easily get elsewhere, without taking the interaction over.</p>
+
+          <h3>Three design questions</h3>
+          <ul>
+            <li><strong>How might AI reduce the pressure of initiating conversations with strangers?</strong></li>
+            <li><strong>How might collaborative activities encourage genuine human participation rather than AI-generated conversations?</strong></li>
+            <li><strong>How might individual interactions develop into sustained social relationships?</strong></li>
+          </ul>
+
+          <!-- ═════════ 03 ═════════ -->
+          <h2 id="research">03 — Competitive Research</h2>
+          <p>A preliminary scan of eight products across four adjacent markets: AI companionship, virtual pets and character development, social gaming, and human–AI multiplayer play. Features were checked against each product’s official website, app store listing or help pages on 22 December 2026. Where only release notes or reviews mention a feature, the table says so.</p>
+
+          <table class="copy-table">
+            <caption>Competitive scan · preliminary</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col">Market</th><th scope="col">Ways to connect with other people (per official sources)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://plushiefriend.com" target="_blank" rel="noopener">Plushie</a></th><td>Virtual pet / companion</td><td>A photo of your own plush becomes an AI companion with long-term memory. Friend codes, room visits and gifts appear in release notes.</td></tr>
+              <tr><th scope="row"><a href="https://kindroid.ai" target="_blank" rel="noopener">Kindroid</a></th><td>AI companionship</td><td>Rooms: shared chats where several people and their AI companions meet by invite (subscribers create and post).</td></tr>
+              <tr><th scope="row"><a href="https://character.ai" target="_blank" rel="noopener">Character.AI</a></th><td>AI companionship</td><td>Group chat with several people and characters (launched 2023; current limits not verified); a public feed of shared stories.</td></tr>
+              <tr><th scope="row"><a href="https://nomi.ai" target="_blank" rel="noopener">Nomi</a></th><td>AI companionship</td><td>None in the app; group chats are one person with several AI companions.</td></tr>
+              <tr><th scope="row"><a href="https://apps.apple.com/app/id6462927800" target="_blank" rel="noopener">Friends</a> <span class="w-muted">(Pengu, Bao &amp; Mellow)</span></th><td>Virtual pet</td><td>Two people raise one virtual pet together.</td></tr>
+              <tr><th scope="row"><a href="https://apps.apple.com/app/id6751237911" target="_blank" rel="noopener">ZumiGames</a> <span class="w-muted">(Zumi)</span></th><td>Virtual pet</td><td>The pet lives its own life and meets other pets. A social feed and invitations are mentioned; how far people connect is unclear.</td></tr>
+              <tr><th scope="row"><a href="https://www.enjoy.ai" target="_blank" rel="noopener">Enjoy</a> <span class="w-muted">(AI Town)</span></th><td>Social gaming</td><td>A town of AI residents to explore and build in. Whether real people play together is unclear from official sources.</td></tr>
+              <tr><th scope="row"><a href="https://apps.apple.com/us/app/ai-wolves/id6755171679" target="_blank" rel="noopener">AI Wolves</a></th><td>Human–AI multiplayer</td><td>Werewolf lobbies with friends, with AI players mixed in; friend profiles and private messages.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>Qualitative positioning</h3>
+          <div class="posmap" role="img" aria-label="Positioning map. Horizontal axis: private companionship to multiplayer social. Vertical axis: conversation to autonomous AI gameplay. Nomi, Plushie, Kindroid and Character.AI sit low (conversation); Kindroid and Character.AI are mid on the social axis. Friends sits mid. Zumi is private but autonomous. Enjoy is mid and fairly autonomous. AI Wolves is multiplayer and autonomous. Doll Voice’s proposed position is multiplayer with facilitated, human-led activity.">
+            <span class="dot" style="left:14%;bottom:15%">Nomi</span>
+            <span class="dot" style="left:25%;bottom:22%">Plushie</span>
+            <span class="dot" style="left:50%;bottom:11%">Kindroid</span>
+            <span class="dot" style="left:60%;bottom:24%">Character.AI</span>
+            <span class="dot" style="left:40%;bottom:38%">Friends</span>
+            <span class="dot" style="left:15%;bottom:84%">Zumi</span>
+            <span class="dot" style="left:52%;bottom:70%">Enjoy</span>
+            <span class="dot" style="left:84%;bottom:87%">AI Wolves</span>
+            <span class="dot dv" style="left:76%;bottom:47%">Doll Voice (proposed)</span>
+            <span class="ax x0">← Private companionship</span><span class="ax x1">Multiplayer social →</span>
+            <span class="ax y0">Conversation</span><span class="ax y1">Autonomous AI gameplay ↑</span>
+          </div>
+          <p class="posmap-note">Placement is my own assessment from the features above, not a claim by any company.</p>
+
+          <h3>What the scan suggests</h3>
+          <p>Personalization, persistent memory and multiplayer aren’t differentiators by themselves. Most companion apps here are personalized and remember you; Kindroid, Character.AI and AI Wolves already put several people in one space.</p>
+          <p>What differs is the AI’s job. In these products the AI is mostly a <em>partner</em> (you talk to it), a <em>player</em> (it plays with or against you), or an <em>autonomous character</em> (it lives its own life). I didn’t find one whose central design is the AI helping two people work something out together. That is the opportunity this case study explores: companions that facilitate human-to-human interaction.</p>
+          <p>It’s a hypothesis, not a proven gap. The scan is small and preliminary, products change quickly, and general social platforms already do human connection well without any AI. Whether facilitation is worth switching apps for is exactly what the validation plan in section 15 has to test.</p>
+
+          <!-- ═════════ 04 ═════════ -->
+          <h2 id="strategy">04 — Product Strategy</h2>
+
+          <ol class="flow highlight-last" style="--n:3">
+            <li><b>Personalized AI companionship</b><span>One person and their companion. The emotional attachment already exists.</span></li>
+            <li><b>Shared experiences</b><span>Companions and their owners do things together, and those moments become memories.</span></li>
+            <li><b>AI-facilitated human connection</b><span>Companions help their owners meet, work together and come back to each other.</span></li>
+          </ol>
+
+          <p>This isn’t a move away from emotional companionship. The attachment people already have to their doll is what makes it work: a companion that knows its owner well can introduce them to someone new with something real to say.</p>
+
+          <div class="pull"><p><strong>Design principle:</strong> AI companions should help people connect with each other, not replace human connection.</p></div>
+
+          <!-- ═════════ 05 ═════════ -->
+          <h2 id="mechanisms">05 — Three Core Design Mechanisms</h2>
+
+          <div class="pillars">
+            <div>
+              <b>AI-facilitated icebreaking</b>
+              <p>Companions identify shared interests, introduce conversation topics, and create low-pressure openings for the people to talk.</p>
+              <p class="why">Why: the hardest message to send a stranger is the first one. A companion can send it, so neither person has to.</p>
+            </div>
+            <div>
+              <b>Interdependent cooperation</b>
+              <p>Activities split information, resources and responsibilities between participants, so people have a real reason to talk and decide together.</p>
+              <p class="why">Why: if one person (or one AI) can finish the task alone, nobody needs to talk. Interdependence makes conversation necessary, not optional.</p>
+            </div>
+            <div>
+              <b>Memory-driven social continuity</b>
+              <p>With consent, shared experiences become part of each companion’s memory, giving context and a reason to meet again.</p>
+              <p class="why">Why: most first meetings online have no second one. A shared memory gives the next conversation somewhere to start.</p>
+            </div>
+          </div>
+
+          <!-- ═════════ 06 ═════════ -->
+          <h2 id="loop">06 — Social Experience Loop</h2>
+
+          <ol class="flow numbered" style="--n:3">
+            <li><b>Discover</b><span>Browse companions, or get a recommendation that says why.</span></li>
+            <li><b>Break the ice</b><span>Companions open with a topic both people care about.</span></li>
+            <li><b>Collaborate</b><span>The people do a shared activity; companions support.</span></li>
+            <li><b>Reward</b><span>Finishing together is recognized, for both.</span></li>
+            <li><b>Remember</b><span>Each person chooses whether their companion keeps the memory.</span></li>
+            <li><b>Reconnect</b><span>The shared history suggests a next activity together.</span></li>
+          </ol>
+          <p class="flow-return">↺ Reconnect leads back into Break the ice, with the same person</p>
+
+          <p>This is a loop, not a funnel. Most matching products are designed around the first meeting. Here the goal is the second and third: each round adds a shared memory, and each memory makes the next invitation easier to send and easier to accept.</p>
+
+          <!-- ═════════ 07 ═════════ -->
+          <h2 id="conversation">07 — Conversational Content Design</h2>
+
+          <p>The companion speaks at five moments in the loop. Each line has one job, and the hardest part was deciding what the companion should <em>not</em> say at each moment.</p>
+          <p><span class="tag concept">Proposed conversation · not implemented</span></p>
+
+          <div class="convo">
+            <div>
+              <div class="convo-stage"><em>01</em> · Discovery — explain the recommendation</div>
+              <div class="bubble"><span class="who">Lilac Blob · your companion</span>I found someone who loves drawing as much as we do. Would you like to meet them?</div>
+            </div>
+            <dl>
+              <dt>User context</dt><dd>Browsing alone; hasn’t met anyone through the app yet.</dd>
+              <dt>Objective</dt><dd>Make a suggestion feel trustworthy rather than random.</dd>
+              <dt>AI role</dt><dd>A friend who noticed something, not a matching engine.</dd>
+              <dt>Rationale</dt><dd>The reason comes first and is a public interest (“drawing”), never a score or anything private. “As much as we do” keeps the companion’s voice and includes the user. It ends with a question, so saying no is easy.</dd>
+              <dt>Expected action</dt><dd>View the other companion’s profile, or decline.</dd>
+            </dl>
+          </div>
+
+          <div class="convo">
+            <div>
+              <div class="convo-stage"><em>02</em> · Icebreaking — reduce social pressure</div>
+              <div class="bubble"><span class="who">Lilac Blob · to both people</span>We both love making things! What would you two like to create together?</div>
+            </div>
+            <dl>
+              <dt>User context</dt><dd>Two strangers have just entered a room together.</dd>
+              <dt>Objective</dt><dd>Get the first human message sent.</dd>
+              <dt>AI role</dt><dd>Host: names what the two have in common, then hands over.</dd>
+              <dt>Rationale</dt><dd>It starts from common ground, so neither person has to introduce themselves first. The question is addressed to “you two”, not to the other companion, so the people answer rather than the AIs.</dd>
+              <dt>Expected action</dt><dd>Either person replies with an idea.</dd>
+            </dl>
+          </div>
+
+          <div class="convo">
+            <div>
+              <div class="convo-stage"><em>03</em> · Collaboration — encourage human agency</div>
+              <div class="bubble"><span class="who">Luna · the other companion</span>I have a few ideas, but I’d love to hear what you both think.</div>
+            </div>
+            <dl>
+              <dt>User context</dt><dd>Mid-activity; a decision is open.</dd>
+              <dt>Objective</dt><dd>Offer help without making the decision.</dd>
+              <dt>AI role</dt><dd>Contributor with suggestions, never the decider.</dd>
+              <dt>Rationale</dt><dd>The companion says it has ideas but asks first, which keeps the people in charge. Ideas appear only if someone asks for them, as options to pick from, never as a finished plan.</dd>
+              <dt>Expected action</dt><dd>The people discuss, or ask for the ideas.</dd>
+            </dl>
+          </div>
+
+          <div class="convo">
+            <div>
+              <div class="convo-stage"><em>04</em> · Reflection — recognize shared achievement</div>
+              <div class="bubble"><span class="who">Lilac Blob</span>Look what we made together! Would you like to keep this as a shared memory?</div>
+            </div>
+            <dl>
+              <dt>User context</dt><dd>Both people have confirmed the final plan.</dd>
+              <dt>Objective</dt><dd>Celebrate, then ask for consent before saving anything.</dd>
+              <dt>AI role</dt><dd>Witness: notices the achievement, asks permission.</dd>
+              <dt>Rationale</dt><dd>“We made” credits the people and the companions together. Saving is a question asked of each person separately; nothing is remembered by default.</dd>
+              <dt>Expected action</dt><dd>Save the memory, or not.</dd>
+            </dl>
+          </div>
+
+          <div class="convo">
+            <div>
+              <div class="convo-stage"><em>05</em> · Reconnection — support continuity</div>
+              <div class="bubble"><span class="who">Lilac Blob · days later</span>Remember the birthday party we planned with Luna? Would you like to invite them to another activity?</div>
+            </div>
+            <dl>
+              <dt>User context</dt><dd>Some days after a completed activity that both people saved.</dd>
+              <dt>Objective</dt><dd>Turn one good meeting into a second one.</dd>
+              <dt>AI role</dt><dd>A friend recalling a good time.</dd>
+              <dt>Rationale</dt><dd>It recalls a memory both sides chose to keep, so it’s never a surprise. It asks the user to invite, rather than inviting on their behalf. Only sent once per activity; no follow-up nagging.</dd>
+              <dt>Expected action</dt><dd>Send an invitation, or ignore it.</dd>
+            </dl>
+          </div>
+
+          <h3>Conversation design principles</h3>
+          <ul>
+            <li><strong>Warm, natural, character-consistent.</strong> Each companion keeps its own personality, even as a facilitator.</li>
+            <li><strong>Explainable recommendations.</strong> Every suggestion states its reason, using only public information.</li>
+            <li><strong>Low-pressure invitations.</strong> Every invitation is a question with an easy no.</li>
+            <li><strong>Respect for autonomy.</strong> The companion suggests; the person decides.</li>
+            <li><strong>Context-aware participation.</strong> Companions speak when there’s a silence or someone asks, not on a timer.</li>
+            <li><strong>Step back as people warm up.</strong> When the humans are talking to each other, the companions go quiet.</li>
+            <li><strong>No disclosure of private memories.</strong> A companion never repeats what its owner told it privately.</li>
+            <li><strong>No commitments on anyone’s behalf.</strong> A companion never agrees, promises or accepts for its owner.</li>
+          </ul>
+
+          <h3>What the companion should not say</h3>
+          <p>Anti-patterns written for this case study, each paired with the principle that prevents it.</p>
+
+          <div class="antipattern">
+            <div class="bad"><b>Discloses private memory</b><q>Sam told me they’ve been lonely since moving. You two should talk!</q></div>
+            <div class="good"><b>Uses public interests only</b>“I found someone who loves drawing as much as we do.”</div>
+          </div>
+          <div class="antipattern">
+            <div class="bad"><b>Commits for the user</b><q>Sure, Alex will bring the cake on Saturday!</q></div>
+            <div class="good"><b>Hands the decision back</b>“Alex, would you like to take the cake?”</div>
+          </div>
+          <div class="antipattern">
+            <div class="bad"><b>Takes over the task</b><q>I’ve picked the theme, the menu and the venue. All done!</q></div>
+            <div class="good"><b>Offers options, waits</b>“I have a few ideas, but I’d love to hear what you both think.”</div>
+          </div>
+          <div class="antipattern">
+            <div class="bad"><b>Pressures or guilt-trips</b><q>Luna’s still waiting for you… don’t leave them hanging!</q></div>
+            <div class="good"><b>Easy to decline</b>“Would you like to invite them to another activity?” — asked once</div>
+          </div>
+          <div class="antipattern">
+            <div class="bad"><b>Unexplained match</b><q>You and Sam are a 92% match!</q></div>
+            <div class="good"><b>States the reason</b>“You both draw, and you both picked ‘rainy-day films’.”</div>
+          </div>
+
+          <!-- ═════════ 08 ═════════ -->
+          <h2 id="model">08 — Human–AI Interaction Model</h2>
+
+          <div class="quad" role="img" aria-label="Diagram: Human A and Human B exchange information and decide together. Companion A and Companion B break the ice. Each companion only suggests to its own human.">
+            <div class="node h">Human A<small>Alex</small></div>
+            <div class="link h">exchange information, negotiate, decide</div>
+            <div class="node h">Human B<small>Sam</small></div>
+            <div class="link ai v">suggest, never decide</div>
+            <div class="center">one shared<br>activity room</div>
+            <div class="link ai v">suggest, never decide</div>
+            <div class="node ai">Companion A<small>Lilac Blob</small></div>
+            <div class="link ai">open topics, surface shared interests</div>
+            <div class="node ai">Companion B<small>Luna</small></div>
+          </div>
+          <div class="legend"><span class="lh">Human decision-making</span><span class="la">AI facilitation</span></div>
+
+          <p>The two people sit on the top row because they are the point of the room. They exchange information, negotiate preferences and make every decision that counts. The companions sit underneath: they open topics, point out what the two have in common, and offer ideas when asked.</p>
+          <p>The AI doesn’t lead the conversation or finish the task by itself, for two reasons. If the companions do the talking, the people have watched a show, not met each other, and the product has failed at its one job. And a plan the AI made isn’t one the people agreed to: if something they “decided” turns out not to be what they wanted, trust in the companion goes too.</p>
+
+          <!-- ═════════ 09 ═════════ -->
+          <h2 id="cooperation">09 — Interdependent Cooperation</h2>
+
+          <p>Five mechanisms make the people need each other. Each one gives a reason to talk that doesn’t depend on the AI.</p>
+          <table class="copy-table">
+            <thead><tr><th scope="col">Mechanism</th><th scope="col">What it means</th><th scope="col">In the birthday party</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Information asymmetry</th><td>Each person sees something the other doesn’t.</td><td>Alex has the budget and menu; Sam has the venue and decorations.</td></tr>
+              <tr><th scope="row">Resource complementarity</th><td>Neither person has enough to finish alone.</td><td>The menu has to fit the venue; the decorations have to fit the budget.</td></tr>
+              <tr><th scope="row">Shared decision-making</th><td>Key choices need both people to confirm.</td><td>Theme, menu and decorations each need two confirmations.</td></tr>
+              <tr><th scope="row">Role-based cooperation</th><td>Each person has a clear part to play.</td><td>One plans the food, the other the space.</td></tr>
+              <tr><th scope="row">Collaborative creation</th><td>The result belongs to both.</td><td>A shared party plan and a keepsake card.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>MVP scenario: Plan a Birthday Party Together</h3>
+          <p><span class="tag concept">Concept storyboard · not implemented</span></p>
+          <ol class="storyboard">
+            <li><span class="actor h">Human</span><span class="actor ai">AI</span><span class="txt">Alex and Sam enter a room, each with their companion.</span></li>
+            <li><span class="actor ai">AI</span><span class="txt">The companions introduce a shared topic: they both like making things.</span></li>
+            <li><span class="actor sys">System</span><span class="txt">Alex receives the budget and menu options.</span></li>
+            <li><span class="actor sys">System</span><span class="txt">Sam receives the venue and decoration options.</span></li>
+            <li><span class="actor h">Human</span><span class="txt">They tell each other what they have and talk through what they’d like.</span></li>
+            <li><span class="actor ai">AI</span><span class="txt">When asked, the companions suggest themes and touches.</span></li>
+            <li><span class="actor h">Human</span><span class="txt">Each person confirms every final decision.</span></li>
+            <li><span class="actor sys">System</span><span class="txt">A shared keepsake card is generated from the plan.</span></li>
+            <li><span class="actor h">Human</span><span class="txt">Each person chooses whether to save it, and whether to meet again.</span></li>
+          </ol>
+          <p>Talking is required by the task, not by a rule. There is no minimum message count and no required voice chat: people can type, speak, or say very little and still finish, as long as they share what they know and both confirm.</p>
+
+          <!-- ═════════ 10 ═════════ -->
+          <h2 id="activities">10 — Scalable Social Activity System</h2>
+
+          <p>Instead of building a virtual town, the MVP builds one activity <em>template</em>. A template defines the roles, what each person can see, which decisions need both people, and what the keepsake looks like. New activities are new templates on the same room, reward and memory system.</p>
+
+          <table class="copy-table">
+            <thead><tr><th scope="col">Category</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mentorship</th><td>Short learning activities between people and companions, with an optional mentor–learner relationship afterwards.</td></tr>
+              <tr><th scope="row">Professional collaboration</th><td>Companions with complementary professions (a chef and a designer, say) run a joint project.</td></tr>
+              <tr><th scope="row">Collaborative creation</th><td>A story, a drawing, a gift or another keepsake made together.</td></tr>
+              <tr><th scope="row">Shared growth</th><td>A small shared garden, or another light project to come back to.</td></tr>
+              <tr><th scope="row">Interest-based</th><td>Conversations and activities around books, films, language learning or parenting.</td></tr>
+            </tbody>
+          </table>
+          <p>Companion professions and skills are fictional, game-based roles. A “chef” companion is a character, not a qualified chef, and the interface should never suggest otherwise.</p>
+
+          <!-- ═════════ 11 ═════════ -->
+          <h2 id="rewards">11 — Reward and Relationship Design</h2>
+
+          <table class="copy-table">
+            <thead><tr><th scope="col">System</th><th scope="col">What it recognizes</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Friendship Points</th><td>Activities completed together. Kept separate from paid credits; can’t be bought or exchanged.</td></tr>
+              <tr><th scope="row">Career XP</th><td>Progress in a companion’s fictional profession, building on the career certificates already in the prototype.</td></tr>
+            </tbody>
+          </table>
+          <p>Possible rewards: companion accessories, profession badges, digital keepsakes, shared achievements, and new activity templates.</p>
+
+          <h3>What the system deliberately doesn’t reward</h3>
+          <ul>
+            <li><strong>Message volume.</strong> Counting messages rewards filler and punishes quiet people. Rewards are given once, when both people complete an activity.</li>
+            <li><strong>Sharing memories.</strong> If saving a memory earned points, consent would stop meaning anything. Saving earns nothing.</li>
+            <li><strong>Compulsive return.</strong> No streaks, no daily-login bonus, no penalty for declining an invitation.</li>
+          </ul>
+          <p>The goal is real cooperation, not engagement for its own sake.</p>
+
+          <!-- ═════════ 12 ═════════ -->
+          <h2 id="interfaces">12 — MVP Interface Design</h2>
+
+          <p><span class="tag concept">Concept wireframes · not implemented</span> These are low-fidelity concepts, not screenshots of the product.</p>
+
+          <div class="wire-grid">
+            <div class="wire" aria-label="Concept wireframe: Discover">
+              <div class="w-title">Discover <span class="w-muted">⌕</span></div>
+              <div class="w-input">Search by name, interest, activity…</div>
+              <div class="w-box"><b>Luna</b> · cheerful · 🎨 Artist<br>
+                <div class="w-why">Suggested because you both love drawing and picked “rainy-day films”.</div>
+                <div class="w-btns"><span class="w-btn p">View profile</span><span class="w-btn">Not now</span></div></div>
+              <div class="w-box w-muted">More companions…</div>
+            </div>
+
+            <div class="wire" aria-label="Concept wireframe: Companion profile">
+              <div class="w-title">Luna <span class="w-muted">Public profile</span></div>
+              <div class="w-box">
+                <div class="w-row"><span>Personality</span><span>Cheerful, curious</span></div>
+                <div class="w-row"><span>Profession</span><span>🎨 Artist (game role)</span></div>
+                <div class="w-row"><span>Interests</span><span>Drawing, films</span></div>
+                <div class="w-row"><span>Open to</span><span>Party planning, stories</span></div>
+              </div>
+              <div class="w-box w-muted">Visible to: everyone ▾ · Owner chooses each field</div>
+              <div class="w-btns"><span class="w-btn p">Invite to an activity</span><span class="w-btn">Add friend</span></div>
+            </div>
+
+            <div class="wire" aria-label="Concept wireframe: Activity room">
+              <div class="w-title">Plan a birthday party <span class="w-muted">Alex · Lilac Blob · Sam · Luna</span></div>
+              <div class="w-ai">Lilac Blob: We both love making things! What would you two like to create together?</div>
+              <div class="w-h">Sam: Maybe a garden theme? I’ve got the venue options.</div>
+              <div class="w-box"><b>Only you can see</b> · Budget $40 · Menu: 3 options</div>
+              <div class="w-box">
+                <div class="w-row"><span>Theme: Garden</span><span>✓ You · waiting for Sam</span></div>
+                <div class="w-row"><span>Menu</span><span class="w-muted">not decided</span></div>
+              </div>
+              <div class="w-btns"><span class="w-btn">Ask my companion</span><span class="w-btn">Mute</span><span class="w-btn">Leave</span></div>
+            </div>
+
+            <div class="wire" aria-label="Concept wireframe: Shared memories">
+              <div class="w-title">Shared memories</div>
+              <div class="w-box"><b>Garden birthday party</b> · planned with Sam &amp; Luna<br><span class="w-muted">Keepsake card · +Friendship Points</span></div>
+              <div class="w-box">Save to Lilac Blob’s memory?
+                <div class="w-btns"><span class="w-btn p">Save</span><span class="w-btn">Not now</span></div></div>
+              <div class="w-box">Share to feed <span class="w-muted">· needs both of you · Sam: not yet</span></div>
+              <div class="w-btns"><span class="w-btn p">Invite Sam again</span><span class="w-btn">Manage permissions</span></div>
+            </div>
+          </div>
+
+          <table class="copy-table">
+            <thead><tr><th scope="col">Screen</th><th scope="col">User goal · primary interaction · AI role</th><th scope="col">Content decision · privacy &amp; autonomy</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Discover</th>
+                  <td>Find someone worth meeting. Browse or search; open a profile. AI suggests and explains.</td>
+                  <td>The reason sits right under the name, in plain words. It uses public interests only, and “Not now” is as easy as “View profile”.</td></tr>
+              <tr><th scope="row">Companion profile</th>
+                  <td>Decide whether to reach out. Read, then invite or add. AI: none on this screen.</td>
+                  <td>Professions are labelled as game roles. The owner chooses, field by field, what is public.</td></tr>
+              <tr><th scope="row">Activity room</th>
+                  <td>Finish the plan together. Share info, discuss, confirm. AI breaks the ice; suggests when asked.</td>
+                  <td>“Only you can see” is said explicitly, so people know what to share. Mute, leave and report are always visible.</td></tr>
+              <tr><th scope="row">Shared memories</th>
+                  <td>Keep what mattered. Save, share, re-invite. AI: none, apart from the keepsake summary.</td>
+                  <td>Saving is per person; sharing needs both. “Not now” is the same size as “Save”.</td></tr>
+            </tbody>
+          </table>
+
+          <!-- ═════════ 13 ═════════ -->
+          <h2 id="roadmap">13 — Product Development Roadmap</h2>
+
+          <div class="roadmap">
+            <div>
+              <h4>Step 0</h4><div class="rm-sub">Safeguards first</div>
+              <ul><li>Keep private memory out of every social conversation</li><li>Show public names only</li><li>Moderate all room messages</li><li>Treat other people’s messages as untrusted input to the AI</li></ul>
+            </div>
+            <div class="p0">
+              <h4>P0</h4><div class="rm-sub">Core social MVP</div>
+              <ul><li>Companion discovery</li><li>Explainable recommendations</li><li>Social invitations</li><li>2-person, 2-companion rooms</li><li>AI icebreaking</li><li>Birthday party template</li><li>Basic rewards</li><li>Shared memories</li><li>Reconnection</li></ul>
+            </div>
+            <div>
+              <h4>P1</h4><div class="rm-sub">Structured relationships</div>
+              <ul><li>Companion professions</li><li>Skills &amp; career progression</li><li>Mentorship</li><li>Community quest board</li><li>Reusable activity templates</li></ul>
+            </div>
+            <div>
+              <h4>P2</h4><div class="rm-sub">Activity expansion</div>
+              <ul><li>Shared gardens</li><li>Shared cafés</li><li>Collaborative storytelling</li><li>Interest-based groups</li><li>More activities</li></ul>
+            </div>
+            <div class="excluded">
+              <h4>Deliberately excluded from the MVP</h4>
+              <ul><li>A full virtual town, a complex virtual economy, and large-scale simulation. Each is expensive, and each pulls attention toward the world and away from the two people in the room.</li></ul>
+            </div>
+          </div>
+
+          <p><strong>Why this order.</strong> P0 is the smallest version that can test the central hypothesis: one activity, two people, one complete loop from discovery to reconnection. P1 adds structure only once there’s evidence people come back. P2 is all new templates on the same system, so it adds content, not architecture. Step 0 comes before everything, because the audit showed the existing social features didn’t yet enforce every privacy rule below, and a room full of strangers would make any gap worse.</p>
+
+          <!-- ═════════ 14 ═════════ -->
+          <h2 id="responsible">14 — Responsible AI and Privacy</h2>
+
+          <ul>
+            <li><strong>Private memories stay private by default.</strong> What someone tells their companion alone never enters a social conversation.</li>
+            <li><strong>Shared memories need consent.</strong> Saving is per person; sharing publicly needs both.</li>
+            <li><strong>No commitments on anyone’s behalf.</strong> A companion can’t agree, promise or accept for its owner.</li>
+            <li><strong>People control invitations and participation.</strong> Declining is free and silent.</li>
+            <li><strong>Real decisions need human confirmation.</strong> AI has no way to mark a decision or an activity as done.</li>
+            <li><strong>Mute, leave, block or report, at any time.</strong> Blocking takes effect immediately and ends the room.</li>
+            <li><strong>Recommendations expose nothing unauthorized.</strong> Reasons are built from public profile fields only.</li>
+            <li><strong>Memory permissions can be managed and revoked.</strong> Anything saved can be removed later.</li>
+          </ul>
+          <p>Each of these protects human agency. The companion can make it easier to meet someone, but whether to meet, what to share, what to agree to and what to remember stay with the person.</p>
+
+          <!-- ═════════ 15 ═════════ -->
+          <h2 id="validation">15 — Product Validation Strategy</h2>
+
+          <div class="hypothesis"><small>Central hypothesis</small>Personalized AI companions may reduce social friction and encourage meaningful human interaction.</div>
+
+          <h3>Proposed comparative usability study</h3>
+          <div class="study">
+            <div><b>Group A · without AI</b>Pairs plan the birthday party in the same room, with the same split information, but no companions.</div>
+            <div><b>Group B · with AI companions</b>Same task, with companions breaking the ice and offering suggestions when asked.</div>
+          </div>
+          <p>The question is whether AI icebreaking improves social comfort, how much the people themselves take part, and whether they want to meet again. It also matters to check that it doesn’t just replace their conversation with the AI’s.</p>
+
+          <table class="copy-table">
+            <caption>Proposed metrics · none measured yet</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">What it would show</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Icebreaker-to-human-interaction rate</th><td>How often a companion’s opener is followed by a human reply</td></tr>
+              <tr><th scope="row">Invitation acceptance rate</th><td>Whether explained recommendations lead to meetings</td></tr>
+              <tr><th scope="row">Collaborative task completion</th><td>Whether pairs finish with both confirming</td></tr>
+              <tr><th scope="row">Repeat partner interaction</th><td>Whether a first meeting leads to a second</td></tr>
+              <tr><th scope="row">Shared memory save rate</th><td>Whether people value what they made enough to keep it</td></tr>
+              <tr><th scope="row">Self-reported social comfort</th><td>How at ease people felt (short post-task survey)</td></tr>
+              <tr><th scope="row">Self-reported enjoyment</th><td>Whether it was worth doing</td></tr>
+              <tr><th scope="row">AI cost per activity</th><td>Whether the model is sustainable at scale</td></tr>
+            </tbody>
+          </table>
+          <p>Every metric counts events, not content: nobody’s messages would be read to compute them.</p>
+
+          <!-- ═════════ 16 ═════════ -->
+          <h2 id="reflection">16 — Reflection and Next Steps</h2>
+
+          <div class="pull"><p>AI doesn’t need to dominate an interaction to create value. Its value may instead lie in creating opportunities for people to communicate, collaborate, and develop relationships themselves.</p></div>
+
+          <p>The most useful decisions in this project were about restraint: when the companion should stay quiet, what it should never repeat, and which kinds of engagement not to reward. Those are content decisions as much as product ones, because in a conversational product the rules show up as things the companion says, or doesn’t.</p>
+          <p>The limits are clear. This is a plan, not a result. The audience, the competitive gap and every interaction above are hypotheses until people use them.</p>
+
+          <h3>Next steps</h3>
+          <ul>
+            <li>Implement the social MVP, starting with the Step 0 safeguards.</li>
+            <li>Document actual product interactions.</li>
+            <li>Conduct usability testing.</li>
+            <li>Evaluate alternative AI conversational behaviors.</li>
+            <li>Refine collaborative activities.</li>
+            <li>Update this case study with verified results.</li>
+          </ul>
+        </div>
+
+        <div class="aside sticky">
+          <dl>
+            <dt>Contents</dt>
+            <dd>
+              <ol class="toc">
+                <li><a href="#overview">Project Overview</a></li>
+                <li><a href="#challenge">Product Challenge</a></li>
+                <li><a href="#research">Competitive Research</a></li>
+                <li><a href="#strategy">Product Strategy</a></li>
+                <li><a href="#mechanisms">Core Mechanisms</a></li>
+                <li><a href="#loop">Experience Loop</a></li>
+                <li><a href="#conversation">Conversational Design</a></li>
+                <li><a href="#model">Human–AI Model</a></li>
+                <li><a href="#cooperation">Cooperation</a></li>
+                <li><a href="#activities">Activity System</a></li>
+                <li><a href="#rewards">Rewards</a></li>
+                <li><a href="#interfaces">MVP Interfaces</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#responsible">Responsible AI</a></li>
+                <li><a href="#validation">Validation</a></li>
+                <li><a href="#reflection">Reflection</a></li>
+              </ol>
+            </dd>
+            <dt>Also on Doll Voice</dt>
+            <dd><a class="related" href="doll-voice-onboarding.html"><small>Case study 01</small>Designing for Emotional Connection</a></dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="post-foot">
+        <a class="chip" href="../index.html#content-design">← Portfolio</a>
+        <a class="chip" href="doll-voice-onboarding.html">Case study 01: Designing for Emotional Connection</a>
+        <a class="chip primary" href="mailto:li.11365@osu.edu">li.11365@osu.edu</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
