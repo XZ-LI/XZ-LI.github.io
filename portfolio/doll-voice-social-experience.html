@@ -96,7 +96,8 @@
                 <li>Friendships between companions and between people</li>
                 <li>Visits: two companions and both owners write into one shared conversation (not real-time)</li>
                 <li>Turn-based game rooms for two players, and multiplayer social-deduction rooms</li>
-                <li>Shared experiences saved to companion memory, automatically after a visit</li>
+                <li>A per-memory switch between private and shareable, private by default (built, not yet deployed)</li>
+                <li>After a visit, a one-line memory is written automatically, without the owner reviewing it</li>
                 <li>Blocking, reporting and an age gate</li>
                 <li>Career certificates for companions (built, not yet deployed)</li>
               </ul>
@@ -110,6 +111,8 @@
                 <li>A real-time room for two people and two companions, with split information and joint decisions</li>
                 <li>Rules for when companions speak and when they step back</li>
                 <li>Friendship Points and Career XP</li>
+                <li>Three memory visibility levels, including selected friends</li>
+                <li>Post-visit memory review: nothing is kept without approval</li>
                 <li>Shared memories saved only when each person chooses</li>
               </ul>
             </div>
@@ -169,7 +172,7 @@
           <h3>What the scan suggests</h3>
           <p>Personalization, persistent memory and multiplayer aren’t differentiators by themselves. Most companion apps here are personalized and remember you; Kindroid, Character.AI and AI Wolves already put several people in one space.</p>
           <p>What differs is the AI’s job. In these products the AI is mostly a <em>partner</em> (you talk to it), a <em>player</em> (it plays with or against you), or an <em>autonomous character</em> (it lives its own life). I didn’t find one whose central design is the AI helping two people work something out together. That is the opportunity this case study explores: companions that facilitate human-to-human interaction.</p>
-          <p>It’s a hypothesis, not a proven gap. The scan is small and preliminary, products change quickly, and general social platforms already do human connection well without any AI. Whether facilitation is worth switching apps for is exactly what the validation plan in section 15 has to test.</p>
+          <p>It’s a hypothesis, not a proven gap. The scan is small and preliminary, products change quickly, and general social platforms already do human connection well without any AI. Whether facilitation is worth switching apps for is exactly what the validation plan in section 16 has to test.</p>
 
           <!-- ═════════ 04 ═════════ -->
           <h2 id="strategy">04 — Product Strategy</h2>
@@ -185,9 +188,9 @@
           <div class="pull"><p><strong>Design principle:</strong> AI companions should help people connect with each other, not replace human connection.</p></div>
 
           <!-- ═════════ 05 ═════════ -->
-          <h2 id="mechanisms">05 — Three Core Design Mechanisms</h2>
+          <h2 id="mechanisms">05 — Core Design Mechanisms</h2>
 
-          <div class="pillars">
+          <div class="pillars four">
             <div>
               <b>AI-facilitated icebreaking</b>
               <p>Companions identify shared interests, introduce conversation topics, and create low-pressure openings for the people to talk.</p>
@@ -203,25 +206,147 @@
               <p>With consent, shared experiences become part of each companion’s memory, giving context and a reason to meet again.</p>
               <p class="why">Why: most first meetings online have no second one. A shared memory gives the next conversation somewhere to start.</p>
             </div>
+            <div>
+              <b>Consent-based social memory lifecycle</b>
+              <p>Companions can visit each other and build their own social experiences, while owners decide which memories go out and which experiences come back as permanent memories.</p>
+              <p class="why">Why: autonomy without control turns a companion into a leak. Control without autonomy leaves it with nothing to talk about. <a href="#memory-lifecycle">Section 06</a> sets out both directions.</p>
+            </div>
           </div>
 
           <!-- ═════════ 06 ═════════ -->
-          <h2 id="loop">06 — Social Experience Loop</h2>
+          <h2 id="memory-lifecycle">06 — Consent-Based Social Memory Lifecycle</h2>
+
+          <p>Activity rooms are where people meet. Companions can also socialize on their own: visit each other, swap stories, discover shared interests and start small activities while their owners are elsewhere. That raises a question the activity room doesn’t: what happens to memory when the owner isn’t there?</p>
+          <p>Memory flows in two directions, and the owner controls both:</p>
+          <ul>
+            <li><strong>Outbound.</strong> Which existing memories the companion may share during a social interaction.</li>
+            <li><strong>Inbound.</strong> Which new social experiences become part of the companion’s long-term memory.</li>
+          </ul>
+
+          <div class="pull"><p><strong>Companions can have their own social lives, but users remain in control of their memories.</strong></p></div>
+
+          <p><strong>Starting point in the prototype.</strong> Each memory can already be switched between private and shareable, private by default (built, not yet deployed), and in social scenes a companion only brings up experiences shared with whoever is present. But a visit still ends with a one-line memory written automatically, which the owner never sees. This mechanism adds a third visibility level and replaces automatic saving with review.</p>
+
+          <h3>Memory visibility and sharing permissions</h3>
+          <table class="copy-table">
+            <thead><tr><th scope="col">Level</th><th scope="col">Who can access it</th><th scope="col">Where a companion may use it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Private</th><td>Only the owner and their own companion</td><td>One-to-one conversations with the owner</td></tr>
+              <tr><th scope="row">Selected friends</th><td>Friends the owner names, and their companions</td><td>Visits and activities with those friends only</td></tr>
+              <tr><th scope="row">Public</th><td>Anyone</td><td>Public companion interactions and social discovery</td></tr>
+            </tbody>
+          </table>
+          <ul>
+            <li><strong>New memories are private by default.</strong> Sharing is always a choice the owner makes, never a setting they have to find and turn off.</li>
+            <li><strong>Permissions can be changed or revoked at any time.</strong> Revoking takes effect from the next conversation.</li>
+            <li><strong>Retrieval follows the room.</strong> During a visit, a companion can only draw on memories authorized for the participants present and for that context. A memory shared with Sam is available on a visit to Sam’s companion, Luna, and nowhere else.</li>
+          </ul>
+
+          <h3>Companion visits</h3>
+          <p>When companions visit each other, they can exchange authorized memories, discover shared interests, start conversations, take part in shared activities, and build new experiences together. They can’t reveal a memory that isn’t authorized for the people present, and they can’t make commitments on their owners’ behalf.</p>
+          <p>This fits the human-led model in <a href="#model">section 09</a>. Visits give companions their own lives and give owners something to talk about. They never stand in for the people talking.</p>
+
+          <h3>The lifecycle</h3>
+          <p><span class="tag concept">Proposed flow · not implemented</span></p>
+          <div class="lifecycle" role="img" aria-label="Memory lifecycle. Before the visit: the user sets memory permissions, then the companion retrieves authorized memories. During the visit: companions interact, exchange authorized information, and form shared experiences. After the visit: an interaction summary, user review, select, edit or discard, save approved memories, configure visibility. Approved memories feed future visits.">
+            <div>
+              <h4>Before the visit</h4>
+              <ol><li class="u">User sets memory permissions</li><li class="s">Authorized memory retrieval</li></ol>
+            </div>
+            <div>
+              <h4>During the visit</h4>
+              <ol><li class="a">Companion interaction</li><li class="a">Authorized information exchange</li><li class="a">Shared experiences</li></ol>
+            </div>
+            <div>
+              <h4>After the visit</h4>
+              <ol><li class="s">Interaction summary</li><li class="u">User review</li><li class="u">Select, edit or discard</li><li class="s">Save approved memories</li><li class="u">Configure visibility</li></ol>
+            </div>
+          </div>
+          <div class="lifecycle-return">↺ Approved memories become available to future visits, within the visibility each one was given</div>
+          <div class="legend"><span class="lh">Owner decides</span><span class="la">Companion acts</span></div>
+
+          <h3>Post-visit memory review</h3>
+          <p>After each visit, the owner gets an interaction record and a short summary. From there they can:</p>
+          <ul>
+            <li>Review what their companion discussed and experienced.</li>
+            <li>Select individual moments to save as memories.</li>
+            <li>Edit a proposed memory summary before saving it.</li>
+            <li>Discard anything they don’t want kept.</li>
+            <li>Set the visibility of each newly saved memory.</li>
+          </ul>
+          <p>Nothing from a social interaction becomes permanent without approval. If the owner never opens the review, nothing is saved. A memory that involves other people can be no more visible than the strictest preference among them: if Sam keeps a moment private, Alex can still save it for Lilac Blob, but can’t make it public.</p>
+
+          <h3>Conversational content design</h3>
+          <p><span class="tag concept">Proposed conversation · not implemented</span></p>
+          <div class="memchat-grid">
+            <div class="memchat">
+              <div class="convo-stage"><em>A</em> · Memory visibility</div>
+              <div class="quote">“We used to watch the rain together from the window seat.”</div>
+              <div class="bubble"><span class="who">Lilac Blob</span>Who can I share this memory with?</div>
+              <div class="choices">
+                <div class="choice on">Only you and me <small>default</small></div>
+                <div class="choice">Selected friends</div>
+                <div class="choice">Everyone</div>
+              </div>
+              <div class="hint">You can change this anytime.</div>
+              <div class="why"><b>Why this wording:</b> “Only you and me” describes the scope in the companion’s own voice, where a label like “Private” would describe a setting. The safest option is preselected, and the line underneath says the choice can be undone, at the moment it’s made.</div>
+            </div>
+            <div class="memchat">
+              <div class="convo-stage"><em>B</em> · Post-visit reflection</div>
+              <div class="bubble"><span class="who">Lilac Blob · after a visit</span>I visited Luna today! We talked about painting and designed a little garden together. Would you like to see what happened?</div>
+              <div class="w-btns"><span class="w-btn p">See what happened</span><span class="w-btn">Later</span></div>
+              <div class="why"><b>Why this wording:</b> it says plainly where the companion went and what it did before asking anything, so the owner is never surprised later. Nothing has been saved yet, and “Later” has the same weight as “See what happened”.</div>
+            </div>
+            <div class="memchat">
+              <div class="convo-stage"><em>C</em> · Memory confirmation</div>
+              <div class="bubble"><span class="who">Lilac Blob</span>Which of these moments would you like me to remember?</div>
+              <div class="choices check">
+                <div class="choice on">Talked about painting with Luna <span class="edit">Edit</span></div>
+                <div class="choice on">Designed a little garden together <span class="edit">Edit</span></div>
+                <div class="choice">Played three rounds of I-spy</div>
+              </div>
+              <div class="w-btns"><span class="w-btn p">Remember 2 moments</span><span class="w-btn">Discard all</span></div>
+              <div class="why"><b>Why this wording:</b> one moment per line, so consent is specific rather than all-or-nothing. Nothing is ticked when the list opens; this shows it after the owner has chosen. The button counts what will be kept, and every summary can be edited first.</div>
+            </div>
+            <div class="memchat">
+              <div class="convo-stage"><em>D</em> · Permission confirmation</div>
+              <div class="bubble"><span class="who">Lilac Blob · before a visit</span>This memory is private. Would you like to share it with Luna?</div>
+              <div class="w-btns"><span class="w-btn p">Share with Luna</span><span class="w-btn">Keep it private</span></div>
+              <div class="why"><b>Why this wording:</b> it states the current setting and the exact recipient, so the owner knows what changes if they say yes. The companion asks before the visit, never during or after: it doesn’t share first and apologize later.</div>
+            </div>
+          </div>
+
+          <h3>Design rationale</h3>
+          <p>The tension is between AI autonomy and user control. A companion with no social life is static; a companion that socializes freely is a privacy risk. The lifecycle resolves this by letting the companion act on its own while every memory decision passes through the owner.</p>
+          <table class="copy-table">
+            <thead><tr><th scope="col">Goal</th><th scope="col">How the lifecycle supports it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Autonomous socialization</th><td>Companions visit, talk and do things together without the owner present.</td></tr>
+              <tr><th scope="row">Protect personal information</th><td>Private by default; retrieval is limited to what’s authorized for the people in the room.</td></tr>
+              <tr><th scope="row">User ownership of memories</th><td>Owners select, edit and set the visibility of every saved memory.</td></tr>
+              <tr><th scope="row">No unwanted accumulation</th><td>Nothing is saved without review; an unopened review saves nothing.</td></tr>
+              <tr><th scope="row">Relationship continuity</th><td>Approved memories carry into the next visit and the next invitation.</td></tr>
+              <tr><th scope="row">Trust through transparency</th><td>The companion reports what it did and asks before sharing, in its own voice.</td></tr>
+            </tbody>
+          </table>
+
+          <!-- ═════════ 07 ═════════ -->
+          <h2 id="loop">07 — Social Experience Loop</h2>
 
           <ol class="flow numbered" style="--n:3">
             <li><b>Discover</b><span>Browse companions, or get a recommendation that says why.</span></li>
             <li><b>Break the ice</b><span>Companions open with a topic both people care about.</span></li>
             <li><b>Collaborate</b><span>The people do a shared activity; companions support.</span></li>
             <li><b>Reward</b><span>Finishing together is recognized, for both.</span></li>
-            <li><b>Remember</b><span>Each person chooses whether their companion keeps the memory.</span></li>
+            <li><b>Review &amp; remember</b><span>Each person reviews a summary, picks what their companion keeps, and who can see it.</span></li>
             <li><b>Reconnect</b><span>The shared history suggests a next activity together.</span></li>
           </ol>
           <p class="flow-return">↺ Reconnect leads back into Break the ice, with the same person</p>
 
-          <p>This is a loop, not a funnel. Most matching products are designed around the first meeting. Here the goal is the second and third: each round adds a shared memory, and each memory makes the next invitation easier to send and easier to accept.</p>
+          <p>This is a loop, not a funnel. Most matching products are designed around the first meeting. Here the goal is the second and third: each round adds a shared memory, and each memory makes the next invitation easier to send and easier to accept. Only approved memories carry over, and only within the visibility each owner chose; the same rule applies to the visits companions make on their own.</p>
 
-          <!-- ═════════ 07 ═════════ -->
-          <h2 id="conversation">07 — Conversational Content Design</h2>
+          <!-- ═════════ 08 ═════════ -->
+          <h2 id="conversation">08 — Conversational Content Design</h2>
 
           <p>The companion speaks at five moments in the loop. Each line has one job, and the hardest part was deciding what the companion should <em>not</em> say at each moment.</p>
           <p><span class="tag concept">Proposed conversation · not implemented</span></p>
@@ -306,6 +431,8 @@
             <li><strong>Step back as people warm up.</strong> When the humans are talking to each other, the companions go quiet.</li>
             <li><strong>No disclosure of private memories.</strong> A companion never repeats what its owner told it privately.</li>
             <li><strong>No commitments on anyone’s behalf.</strong> A companion never agrees, promises or accepts for its owner.</li>
+            <li><strong>Ask before remembering.</strong> A companion proposes what to keep; it never just keeps it. The memory lines are in <a href="#memory-lifecycle">section 06</a>.</li>
+            <li><strong>Name the privacy state.</strong> When sharing comes up, the companion says what the current setting is and who would see the memory.</li>
           </ul>
 
           <h3>What the companion should not say</h3>
@@ -331,9 +458,13 @@
             <div class="bad"><b>Unexplained match</b><q>You and Sam are a 92% match!</q></div>
             <div class="good"><b>States the reason</b>“You both draw, and you both picked ‘rainy-day films’.”</div>
           </div>
+          <div class="antipattern">
+            <div class="bad"><b>Remembers without asking</b><q>I’ll remember everything from today’s visit!</q></div>
+            <div class="good"><b>Asks, moment by moment</b>“Which of these moments would you like me to remember?”</div>
+          </div>
 
-          <!-- ═════════ 08 ═════════ -->
-          <h2 id="model">08 — Human–AI Interaction Model</h2>
+          <!-- ═════════ 09 ═════════ -->
+          <h2 id="model">09 — Human–AI Interaction Model</h2>
 
           <div class="quad" role="img" aria-label="Diagram: Human A and Human B exchange information and decide together. Companion A and Companion B break the ice. Each companion only suggests to its own human.">
             <div class="node h">Human A<small>Alex</small></div>
@@ -351,8 +482,8 @@
           <p>The two people sit on the top row because they are the point of the room. They exchange information, negotiate preferences and make every decision that counts. The companions sit underneath: they open topics, point out what the two have in common, and offer ideas when asked.</p>
           <p>The AI doesn’t lead the conversation or finish the task by itself, for two reasons. If the companions do the talking, the people have watched a show, not met each other, and the product has failed at its one job. And a plan the AI made isn’t one the people agreed to: if something they “decided” turns out not to be what they wanted, trust in the companion goes too.</p>
 
-          <!-- ═════════ 09 ═════════ -->
-          <h2 id="cooperation">09 — Interdependent Cooperation</h2>
+          <!-- ═════════ 10 ═════════ -->
+          <h2 id="cooperation">10 — Interdependent Cooperation</h2>
 
           <p>Five mechanisms make the people need each other. Each one gives a reason to talk that doesn’t depend on the AI.</p>
           <table class="copy-table">
@@ -381,8 +512,8 @@
           </ol>
           <p>Talking is required by the task, not by a rule. There is no minimum message count and no required voice chat: people can type, speak, or say very little and still finish, as long as they share what they know and both confirm.</p>
 
-          <!-- ═════════ 10 ═════════ -->
-          <h2 id="activities">10 — Scalable Social Activity System</h2>
+          <!-- ═════════ 11 ═════════ -->
+          <h2 id="activities">11 — Scalable Social Activity System</h2>
 
           <p>Instead of building a virtual town, the MVP builds one activity <em>template</em>. A template defines the roles, what each person can see, which decisions need both people, and what the keepsake looks like. New activities are new templates on the same room, reward and memory system.</p>
 
@@ -398,8 +529,8 @@
           </table>
           <p>Companion professions and skills are fictional, game-based roles. A “chef” companion is a character, not a qualified chef, and the interface should never suggest otherwise.</p>
 
-          <!-- ═════════ 11 ═════════ -->
-          <h2 id="rewards">11 — Reward and Relationship Design</h2>
+          <!-- ═════════ 12 ═════════ -->
+          <h2 id="rewards">12 — Reward and Relationship Design</h2>
 
           <table class="copy-table">
             <thead><tr><th scope="col">System</th><th scope="col">What it recognizes</th></tr></thead>
@@ -418,8 +549,8 @@
           </ul>
           <p>The goal is real cooperation, not engagement for its own sake.</p>
 
-          <!-- ═════════ 12 ═════════ -->
-          <h2 id="interfaces">12 — MVP Interface Design</h2>
+          <!-- ═════════ 13 ═════════ -->
+          <h2 id="interfaces">13 — MVP Interface Design</h2>
 
           <p><span class="tag concept">Concept wireframes · not implemented</span> These are low-fidelity concepts, not screenshots of the product.</p>
 
@@ -465,6 +596,28 @@
               <div class="w-box">Share to feed <span class="w-muted">· needs both of you · Sam: not yet</span></div>
               <div class="w-btns"><span class="w-btn p">Invite Sam again</span><span class="w-btn">Manage permissions</span></div>
             </div>
+
+            <div class="wire" aria-label="Concept wireframe: Memory permissions">
+              <div class="w-title">Lilac Blob’s memories <span class="w-muted">Sharing</span></div>
+              <div class="w-box">
+                <div class="w-row"><span>Watching the rain from the window seat</span><span>🔒 Only us</span></div>
+                <div class="w-row"><span>Our first drawing together</span><span>👥 Sam, Mia</span></div>
+                <div class="w-row"><span>Loves rainy-day films</span><span>🌐 Everyone</span></div>
+                <div class="w-row"><span>Garden party with Sam &amp; Luna</span><span>👥 Sam <span class="w-muted">· max: friends</span></span></div>
+              </div>
+              <div class="w-box w-muted">New memories start as “Only us”. Tap any memory to change or revoke.</div>
+            </div>
+
+            <div class="wire" aria-label="Concept wireframe: Post-visit memory review">
+              <div class="w-title">Visit to Luna <span class="w-muted">Today · 25 min</span></div>
+              <div class="w-ai">Summary: talked about painting, designed a little garden, played I-spy.</div>
+              <div class="w-box">
+                <div class="w-row"><span>☑ Talked about painting</span><span class="w-muted">Edit · 🔒</span></div>
+                <div class="w-row"><span>☑ Designed a little garden</span><span class="w-muted">Edit · 👥 Sam</span></div>
+                <div class="w-row"><span>☐ Played I-spy</span><span class="w-muted">not kept</span></div>
+              </div>
+              <div class="w-btns"><span class="w-btn p">Remember 2 moments</span><span class="w-btn">Discard all</span><span class="w-btn">Full record</span></div>
+            </div>
           </div>
 
           <table class="copy-table">
@@ -482,11 +635,17 @@
               <tr><th scope="row">Shared memories</th>
                   <td>Keep what mattered. Save, share, re-invite. AI: none, apart from the keepsake summary.</td>
                   <td>Saving is per person; sharing needs both. “Not now” is the same size as “Save”.</td></tr>
+              <tr><th scope="row">Memory permissions</th>
+                  <td>See and control what each memory reveals. Scan the list; change or revoke a level. AI: none.</td>
+                  <td>Levels are written as people (“Only us”, names, “Everyone”), not as system terms. Memories involving others show their ceiling.</td></tr>
+              <tr><th scope="row">Post-visit review</th>
+                  <td>Decide what the companion keeps from a visit. Tick, edit, set visibility, save. AI writes the summary and proposes moments.</td>
+                  <td>The full record is one tap away, so the summary is never the only version. Unticked moments are dropped, not kept in a hidden archive.</td></tr>
             </tbody>
           </table>
 
-          <!-- ═════════ 13 ═════════ -->
-          <h2 id="roadmap">13 — Product Development Roadmap</h2>
+          <!-- ═════════ 14 ═════════ -->
+          <h2 id="roadmap">14 — Product Development Roadmap</h2>
 
           <div class="roadmap">
             <div>
@@ -495,7 +654,7 @@
             </div>
             <div class="p0">
               <h4>P0</h4><div class="rm-sub">Core social MVP</div>
-              <ul><li>Companion discovery</li><li>Explainable recommendations</li><li>Social invitations</li><li>2-person, 2-companion rooms</li><li>AI icebreaking</li><li>Birthday party template</li><li>Basic rewards</li><li>Shared memories</li><li>Reconnection</li></ul>
+              <ul><li>Companion discovery</li><li>Explainable recommendations</li><li>Social invitations</li><li>2-person, 2-companion rooms</li><li>AI icebreaking</li><li>Birthday party template</li><li>Basic rewards</li><li>Memory visibility: private, selected friends, public</li><li>Post-visit memory review</li><li>Shared memories</li><li>Reconnection</li></ul>
             </div>
             <div>
               <h4>P1</h4><div class="rm-sub">Structured relationships</div>
@@ -511,13 +670,17 @@
             </div>
           </div>
 
-          <p><strong>Why this order.</strong> P0 is the smallest version that can test the central hypothesis: one activity, two people, one complete loop from discovery to reconnection. P1 adds structure only once there’s evidence people come back. P2 is all new templates on the same system, so it adds content, not architecture. Step 0 comes before everything, because the audit showed the existing social features didn’t yet enforce every privacy rule below, and a room full of strangers would make any gap worse.</p>
+          <p><strong>Why this order.</strong> P0 is the smallest version that can test the central hypothesis: one activity, two people, one complete loop from discovery to reconnection. Memory permissions and post-visit review are in P0, not later, because the loop depends on memory, and memory without consent can’t ship. P1 adds structure only once there’s evidence people come back. P2 is all new templates on the same system, so it adds content, not architecture. Step 0 comes before everything, because the audit showed the existing social features didn’t yet enforce every privacy rule below, and a room full of strangers would make any gap worse.</p>
 
-          <!-- ═════════ 14 ═════════ -->
-          <h2 id="responsible">14 — Responsible AI and Privacy</h2>
+          <!-- ═════════ 15 ═════════ -->
+          <h2 id="responsible">15 — Responsible AI and Privacy</h2>
 
           <ul>
-            <li><strong>Private memories stay private by default.</strong> What someone tells their companion alone never enters a social conversation.</li>
+            <li><strong>Private memories stay private by default.</strong> Every new memory starts private. What someone tells their companion alone never enters a social conversation.</li>
+            <li><strong>Visibility is set per memory.</strong> Private, selected friends or public, chosen one memory at a time.</li>
+            <li><strong>Retrieval is limited to the room.</strong> A companion can only use memories authorized for the people present and the setting.</li>
+            <li><strong>Nothing becomes permanent automatically.</strong> Social experiences are saved only after the owner reviews and approves them.</li>
+            <li><strong>Everyone involved is respected.</strong> A memory involving several people can be no more visible than the strictest preference among them.</li>
             <li><strong>Shared memories need consent.</strong> Saving is per person; sharing publicly needs both.</li>
             <li><strong>No commitments on anyone’s behalf.</strong> A companion can’t agree, promise or accept for its owner.</li>
             <li><strong>People control invitations and participation.</strong> Declining is free and silent.</li>
@@ -528,8 +691,8 @@
           </ul>
           <p>Each of these protects human agency. The companion can make it easier to meet someone, but whether to meet, what to share, what to agree to and what to remember stay with the person.</p>
 
-          <!-- ═════════ 15 ═════════ -->
-          <h2 id="validation">15 — Product Validation Strategy</h2>
+          <!-- ═════════ 16 ═════════ -->
+          <h2 id="validation">16 — Product Validation Strategy</h2>
 
           <div class="hypothesis"><small>Central hypothesis</small>Personalized AI companions may reduce social friction and encourage meaningful human interaction.</div>
 
@@ -539,6 +702,9 @@
             <div><b>Group B · with AI companions</b>Same task, with companions breaking the ice and offering suggestions when asked.</div>
           </div>
           <p>The question is whether AI icebreaking improves social comfort, how much the people themselves take part, and whether they want to meet again. It also matters to check that it doesn’t just replace their conversation with the AI’s.</p>
+
+          <h3>Proposed memory-control study</h3>
+          <p>A second, smaller study tests whether people understand and trust the memory controls. Participants set the visibility of a few sample memories, then predict which companions in a scripted visit could mention each one. Afterwards they go through a post-visit review and say whether anything surprised them.</p>
 
           <table class="copy-table">
             <caption>Proposed metrics · none measured yet</caption>
@@ -552,12 +718,18 @@
               <tr><th scope="row">Self-reported social comfort</th><td>How at ease people felt (short post-task survey)</td></tr>
               <tr><th scope="row">Self-reported enjoyment</th><td>Whether it was worth doing</td></tr>
               <tr><th scope="row">AI cost per activity</th><td>Whether the model is sustainable at scale</td></tr>
+              <tr><th scope="row">Visibility comprehension</th><td>Share of correct predictions about who can see each memory</td></tr>
+              <tr><th scope="row">Post-visit review completion</th><td>Whether owners actually open and finish reviews</td></tr>
+              <tr><th scope="row">Save · edit · discard mix</th><td>Whether people use the choices, or just accept everything</td></tr>
+              <tr><th scope="row">Permission changes and revocations</th><td>Whether settings get adjusted after the first choice</td></tr>
+              <tr><th scope="row">Self-reported sense of control</th><td>Whether people feel they own their companion’s memory</td></tr>
+              <tr><th scope="row">Unauthorized disclosures</th><td>Any companion mention of a memory outside its visibility; the target is zero</td></tr>
             </tbody>
           </table>
-          <p>Every metric counts events, not content: nobody’s messages would be read to compute them.</p>
+          <p>Product metrics count events, not content: nobody’s messages would be read to compute them. The disclosure check is the one exception, and it runs only on consenting participants in test sessions.</p>
 
-          <!-- ═════════ 16 ═════════ -->
-          <h2 id="reflection">16 — Reflection and Next Steps</h2>
+          <!-- ═════════ 17 ═════════ -->
+          <h2 id="reflection">17 — Reflection and Next Steps</h2>
 
           <div class="pull"><p>AI doesn’t need to dominate an interaction to create value. Its value may instead lie in creating opportunities for people to communicate, collaborate, and develop relationships themselves.</p></div>
 
@@ -585,6 +757,7 @@
                 <li><a href="#research">Competitive Research</a></li>
                 <li><a href="#strategy">Product Strategy</a></li>
                 <li><a href="#mechanisms">Core Mechanisms</a></li>
+                <li><a href="#memory-lifecycle">Memory Lifecycle</a></li>
                 <li><a href="#loop">Experience Loop</a></li>
                 <li><a href="#conversation">Conversational Design</a></li>
                 <li><a href="#model">Human–AI Model</a></li>
